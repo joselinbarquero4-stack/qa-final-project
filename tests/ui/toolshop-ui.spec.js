@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { ToolshopPage } from '../../pages/toolshop.page.js';
 
+// TS-UI-01 - Cargar página principal
 test('TS-UI-01 - Cargar página principal de Toolshop', async ({ page }) => {
 
     const toolshop = new ToolshopPage(page);
@@ -12,12 +13,14 @@ test('TS-UI-01 - Cargar página principal de Toolshop', async ({ page }) => {
 
 });
 
-// Test 02 Buscar productos
+// TS-UI-02 - Buscar productos
 test('TS-UI-02 - Buscar productos', async ({ page }) => {
 
     const toolshop = new ToolshopPage(page);
 
     await toolshop.navigate();
+
+    await expect(toolshop.searchInput).toBeVisible();
 
     await toolshop.searchProduct('pliers');
 
@@ -25,12 +28,14 @@ test('TS-UI-02 - Buscar productos', async ({ page }) => {
 
 });
 
-//Test 3 Ver detalles del producto
+// TS-UI-03 - Ver detalles de un producto
 test('TS-UI-03 - Ver detalles de un producto', async ({ page }) => {
 
     const toolshop = new ToolshopPage(page);
 
     await toolshop.navigate();
+
+    await expect(toolshop.searchInput).toBeVisible();
 
     await toolshop.searchProduct('Combination Pliers');
 
@@ -44,33 +49,41 @@ test('TS-UI-03 - Ver detalles de un producto', async ({ page }) => {
 
 });
 
-// Agregar producto al carrito
+// TS-UI-04 - Agregar producto al carrito
 test('TS-UI-04 - Agregar producto al carrito', async ({ page }) => {
 
     const toolshop = new ToolshopPage(page);
 
     await toolshop.navigate();
 
+    await expect(toolshop.searchInput).toBeVisible();
+
     await toolshop.searchProduct('Combination Pliers');
 
     await toolshop.selectProduct('Combination Pliers');
 
+    await expect(toolshop.addToCartButton).toBeVisible();
+
     await toolshop.addToCart();
 
-    await expect(page.locator('[data-test="add-to-cart"]')).toBeVisible();
+    await expect(toolshop.addToCartButton).toBeVisible();
 
 });
 
-// Carrito de compras
+// TS-UI-05 - Validar producto en el carrito
 test('TS-UI-05 - Validar producto en el carrito', async ({ page }) => {
 
     const toolshop = new ToolshopPage(page);
 
     await toolshop.navigate();
 
+    await expect(toolshop.searchInput).toBeVisible();
+
     await toolshop.searchProduct('Combination Pliers');
 
     await toolshop.selectProduct('Combination Pliers');
+
+    await expect(toolshop.addToCartButton).toBeVisible();
 
     await toolshop.addToCart();
 
