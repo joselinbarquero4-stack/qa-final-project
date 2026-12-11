@@ -47,7 +47,15 @@
                   "pm.test(\"TS-01 - Pagination total is 50\", function () {",
                   "    const response = pm.response.json();",
                   "    pm.expect(jsonData.total).to.be.at.least(50);",
-                  "});"
+                  "});",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"product_id\",",
+                  "    response.data[0].id",
+                  ");",
+                  "",
+                  "console.log(\"Product ID:\", response.data[0].id);"
                 ]
               }
             }
@@ -85,7 +93,9 @@
                   "});",
                   "",
                   "pm.test(\"TS-02 - Product ID is correct\", function () {",
-                  "    pm.expect(jsonData.id).to.eql(\"01M9H6DBP60FN6FM6MBYMAAX98\");",
+                  "    pm.expect(jsonData.id).to.eql(",
+                  "        pm.collectionVariables.get(\"product_id\")",
+                  "    );",
                   "});",
                   "",
                   "pm.test(\"TS-02 - Product name is correct\", function () {",
@@ -107,7 +117,8 @@
                   "pm.test(\"TS-02 - Product specifications exist\", function () {",
                   "    pm.expect(jsonData.specs).to.be.an(\"array\");",
                   "    pm.expect(jsonData.specs.length).to.be.greaterThan(0);",
-                  "});"
+                  "});",
+                  ""
                 ]
               }
             }
@@ -116,7 +127,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.practicesoftwaretesting.com/products/01M9H6DBP60FN6FM6MBYMAAX98",
+              "raw": "https://api.practicesoftwaretesting.com/products/{{product_id}}",
               "protocol": "https",
               "host": [
                 "api",
@@ -125,7 +136,83 @@
               ],
               "path": [
                 "products",
-                "01M9H6DBP60FN6FM6MBYMAAX98"
+                "{{product_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-05 - Get Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const categories = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is an array\", function () {",
+                  "    pm.expect(categories).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"There are 18 categories\", function () {",
+                  "    pm.expect(categories.length).to.be.at.least(18);",
+                  "});",
+                  "",
+                  "pm.test(\"Main categories exist\", function () {",
+                  "    const mainCategories = categories",
+                  "        .filter(category => category.parent_id === null)",
+                  "        .map(category => category.name);",
+                  "",
+                  "    pm.expect(mainCategories).to.include(\"Hand Tools\");",
+                  "    pm.expect(mainCategories).to.include(\"Power Tools\");",
+                  "    pm.expect(mainCategories).to.include(\"Other\");",
+                  "});",
+                  "",
+                  "pm.test(\"Every category has an ID, name and slug\", function () {",
+                  "    categories.forEach(category => {",
+                  "        pm.expect(category.id).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(category.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(category.slug).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Pliers category exists\", function () {",
+                  "    const pliers = categories.find(category => category.name === \"Pliers\");",
+                  "    pm.expect(pliers).to.exist;",
+                  "});",
+                  "",
+                  "const pliersCategory = categories.find(",
+                  "    category => category.name === \"Pliers\"",
+                  ");",
+                  "",
+                  "pm.expect(pliersCategory).to.exist;",
+                  "",
+                  "pm.collectionVariables.set(\"category_id\", pliersCategory.id);",
+                  "",
+                  "console.log(\"Pliers Category ID:\", pliersCategory.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/categories",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "categories"
               ]
             }
           },
@@ -164,7 +251,11 @@
                   "        pm.expect(product.name).to.be.a(\"string\").and.not.empty;",
                   "        pm.expect(product.price).to.be.a(\"number\");",
                   "    });",
-                  "});"
+                  "});",
+                  "console.log(",
+                  "    \"Product categories:\",",
+                  "    response.data.map(product => product.category.name)",
+                  ");"
                 ]
               }
             }
@@ -173,7 +264,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.practicesoftwaretesting.com/products?by_category=01M9H6DBN186NM1Z6CD1BXJGRY",
+              "raw": "https://api.practicesoftwaretesting.com/products?by_category={{category_id}}",
               "protocol": "https",
               "host": [
                 "api",
@@ -186,7 +277,7 @@
               "query": [
                 {
                   "key": "by_category",
-                  "value": "01M9H6DBN186NM1Z6CD1BXJGRY"
+                  "value": "{{category_id}}"
                 }
               ]
             }
@@ -253,72 +344,6 @@
                   "key": "q",
                   "value": "pliers"
                 }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "TS-05 - Get Categories",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const categories = pm.response.json();",
-                  "",
-                  "pm.test(\"Status code is 200\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"Response is an array\", function () {",
-                  "    pm.expect(categories).to.be.an(\"array\");",
-                  "});",
-                  "",
-                  "pm.test(\"There are 18 categories\", function () {",
-                  "    pm.expect(categories.length).to.be.at.least(18);",
-                  "});",
-                  "",
-                  "pm.test(\"Main categories exist\", function () {",
-                  "    const mainCategories = categories",
-                  "        .filter(category => category.parent_id === null)",
-                  "        .map(category => category.name);",
-                  "",
-                  "    pm.expect(mainCategories).to.include(\"Hand Tools\");",
-                  "    pm.expect(mainCategories).to.include(\"Power Tools\");",
-                  "    pm.expect(mainCategories).to.include(\"Other\");",
-                  "});",
-                  "",
-                  "pm.test(\"Every category has an ID, name and slug\", function () {",
-                  "    categories.forEach(category => {",
-                  "        pm.expect(category.id).to.be.a(\"string\").and.not.empty;",
-                  "        pm.expect(category.name).to.be.a(\"string\").and.not.empty;",
-                  "        pm.expect(category.slug).to.be.a(\"string\").and.not.empty;",
-                  "    });",
-                  "});",
-                  "",
-                  "pm.test(\"Pliers category exists\", function () {",
-                  "    const pliers = categories.find(category => category.name === \"Pliers\");",
-                  "    pm.expect(pliers).to.exist;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "https://api.practicesoftwaretesting.com/categories",
-              "protocol": "https",
-              "host": [
-                "api",
-                "practicesoftwaretesting",
-                "com"
-              ],
-              "path": [
-                "categories"
               ]
             }
           },
@@ -1465,6 +1490,14 @@
   "variable": [
     {
       "key": "created_user_id",
+      "value": ""
+    },
+    {
+      "key": "product_id",
+      "value": ""
+    },
+    {
+      "key": "category_id",
       "value": ""
     }
   ]
