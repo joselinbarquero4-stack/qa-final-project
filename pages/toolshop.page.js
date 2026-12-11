@@ -17,7 +17,13 @@ export class ToolshopPage {
     // Navigate to homepage
     async navigate() {
         await this.page.goto('https://practicesoftwaretesting.com/', {
-            waitUntil: 'networkidle'
+            waitUntil: 'domcontentloaded',
+            timeout: 60000
+        });
+
+        await this.searchInput.waitFor({
+            state: 'visible',
+            timeout: 15000
         });
 
         console.log('URL:', this.page.url());
