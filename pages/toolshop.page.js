@@ -16,7 +16,13 @@ export class ToolshopPage {
 
     // Navigate to homepage
     async navigate() {
-        await this.page.goto('https://practicesoftwaretesting.com/');
+        await this.page.goto('https://practicesoftwaretesting.com/', {
+            waitUntil: 'networkidle'
+        });
+
+        console.log('URL:', this.page.url());
+        console.log('TITLE:', await this.page.title());
+        console.log('SEARCH INPUT COUNT:', await this.searchInput.count());
     }
 
     // Search products
