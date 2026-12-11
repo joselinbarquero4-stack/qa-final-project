@@ -17,17 +17,35 @@ test('TS-API-01 - Consultar lista de productos', async ({ request }) => {
 });
 
 //Test 2
+//Test 2
 test('TS-API-02 - Consultar producto por ID', async ({ request }) => {
 
+    // Obtener lista de productos
+    const productsResponse = await request.get(
+        'https://api.practicesoftwaretesting.com/products'
+    );
+
+    expect(productsResponse.status()).toBe(200);
+
+    const productsBody = await productsResponse.json();
+
+    // Buscar Combination Pliers y obtener su ID
+    const product = productsBody.data.find(
+        item => item.name === 'Combination Pliers'
+    );
+
+    expect(product).toBeTruthy();
+
+    // Consultar el producto utilizando su ID dinámico
     const response = await request.get(
-        'https://api.practicesoftwaretesting.com/products/01M9H6DBP60FN6FM6MBYMAAX98'
+        `https://api.practicesoftwaretesting.com/products/${product.id}`
     );
 
     expect(response.status()).toBe(200);
 
     const body = await response.json();
 
-    expect(body.id).toBe('01M9H6DBP60FN6FM6MBYMAAX98');
+    expect(body.id).toBe(product.id);
     expect(body.name).toBe('Combination Pliers');
 
 });
