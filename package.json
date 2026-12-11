@@ -1,0 +1,20 @@
+{
+  "name": "qa-final-project",
+  "version": "1.0.0",
+  "description": "Final QA Automation Project",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/api",
+    "test:ui": "playwright test tests/ui",
+    "test:newman": "newman run \"postman/collections/QA Automation API Tests.postman_collection.json\" -e \"postman/environments/qa-environment.json\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "newman": "^6.2.3"
+  }
+}

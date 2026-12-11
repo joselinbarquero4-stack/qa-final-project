@@ -1,0 +1,1471 @@
+{
+  "info": {
+    "_postman_id": "27a35300-516f-48a4-bb86-0b8861da323f",
+    "name": "QA Automation API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57139475",
+    "_collection_link": "https://go.postman.co/collection/57139475-27a35300-516f-48a4-bb86-0b8861da323f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Toolshop API",
+      "item": [
+        {
+          "name": "TS-01 - Get Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"TS-01 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TS-01 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-01 - Products list is not empty\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.length).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TS-01 - First product name is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data[0].name).to.eql(\"Combination Pliers\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-01 - Product has a valid price\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data[0].price).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-01 - Pagination total is 50\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(jsonData.total).to.be.at.least(50);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-02 - Get Product by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"TS-02 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TS-02 - Product ID is correct\", function () {",
+                  "    pm.expect(jsonData.id).to.eql(\"01M9H6DBP60FN6FM6MBYMAAX98\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-02 - Product name is correct\", function () {",
+                  "    pm.expect(jsonData.name).to.eql(\"Combination Pliers\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-02 - Product price is correct\", function () {",
+                  "    pm.expect(jsonData.price).to.eql(14.15);",
+                  "});",
+                  "",
+                  "pm.test(\"TS-02 - Product category is correct\", function () {",
+                  "    pm.expect(jsonData.category.name).to.eql(\"Pliers\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-02 - Product brand is correct\", function () {",
+                  "    pm.expect(jsonData.brand.name).to.eql(\"ForgeFlex Tools\");",
+                  "});",
+                  "",
+                  "pm.test(\"TS-02 - Product specifications exist\", function () {",
+                  "    pm.expect(jsonData.specs).to.be.an(\"array\");",
+                  "    pm.expect(jsonData.specs.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products/01M9H6DBP60FN6FM6MBYMAAX98",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products",
+                "01M9H6DBP60FN6FM6MBYMAAX98"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-03 - Get Products by Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TS-03 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TS-03 - Response contains a data array\", function () {",
+                  "    pm.expect(response.data).to.be.an(\"array\").that.is.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"TS-03 - All products belong to Pliers category\", function () {",
+                  "    response.data.forEach(product => {",
+                  "        pm.expect(product.category.name).to.eql(\"Pliers\");",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"TS-03 - Category returns at least 5 products\", function () {",
+                  "    pm.expect(response.total).to.be.at.least(5);",
+                  "});",
+                  "",
+                  "pm.test(\"TS-03 - All products have a name and valid price\", function () {",
+                  "    response.data.forEach(product => {",
+                  "        pm.expect(product.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(product.price).to.be.a(\"number\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products?by_category=01M9H6DBN186NM1Z6CD1BXJGRY",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "by_category",
+                  "value": "01M9H6DBN186NM1Z6CD1BXJGRY"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-04 - Search Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains a data array\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Search returns 4 products\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.total).to.eql(4);",
+                  "});",
+                  "",
+                  "pm.test(\"All product names contain pliers\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    jsonData.data.forEach(product => {",
+                  "        pm.expect(product.name.toLowerCase()).to.include(\"pliers\");",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"All products have valid prices\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    jsonData.data.forEach(product => {",
+                  "        pm.expect(product.price).to.be.a(\"number\");",
+                  "        pm.expect(product.price).to.be.above(0);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products/search?q=pliers",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "pliers"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-05 - Get Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const categories = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is an array\", function () {",
+                  "    pm.expect(categories).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"There are 18 categories\", function () {",
+                  "    pm.expect(categories.length).to.be.at.least(18);",
+                  "});",
+                  "",
+                  "pm.test(\"Main categories exist\", function () {",
+                  "    const mainCategories = categories",
+                  "        .filter(category => category.parent_id === null)",
+                  "        .map(category => category.name);",
+                  "",
+                  "    pm.expect(mainCategories).to.include(\"Hand Tools\");",
+                  "    pm.expect(mainCategories).to.include(\"Power Tools\");",
+                  "    pm.expect(mainCategories).to.include(\"Other\");",
+                  "});",
+                  "",
+                  "pm.test(\"Every category has an ID, name and slug\", function () {",
+                  "    categories.forEach(category => {",
+                  "        pm.expect(category.id).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(category.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(category.slug).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Pliers category exists\", function () {",
+                  "    const pliers = categories.find(category => category.name === \"Pliers\");",
+                  "    pm.expect(pliers).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/categories",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-06 - Get Brands",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const brands = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is an array\", function () {",
+                  "    pm.expect(brands).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"There are 2 brands\", function () {",
+                  "    pm.expect(brands.length).to.be.at.least(2);",
+                  "});",
+                  "",
+                  "pm.test(\"At least one brand has a valid name\", function () {",
+                  "    pm.expect(",
+                  "        brands.some(brand =>",
+                  "            typeof brand.name === \"string\" &&",
+                  "            brand.name.trim().length > 0",
+                  "        )",
+                  "    ).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"MightyCraft Hardware brand exists\", function () {",
+                  "    const brand = brands.find(item => item.name === \"MightyCraft Hardware\");",
+                  "    pm.expect(brand).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Every brand has an ID, name and slug\", function () {",
+                  "    brands.forEach(brand => {",
+                  "        pm.expect(brand.id).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(brand.name).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(brand.slug).to.be.a(\"string\").and.not.empty;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/brands",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "brands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TS-07 - Get Products with Pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Current page is 2\", function () {",
+                  "    pm.expect(jsonData.current_page).to.eql(2);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains 9 products\", function () {",
+                  "    pm.expect(jsonData.data).to.have.lengthOf(9);",
+                  "});",
+                  "",
+                  "pm.test(\"Pagination starts at product 10\", function () {",
+                  "    pm.expect(jsonData.from).to.eql(10);",
+                  "});",
+                  "",
+                  "pm.test(\"Pagination ends at product 18\", function () {",
+                  "    pm.expect(jsonData.to).to.eql(18);",
+                  "});",
+                  "",
+                  "pm.test(\"There are at least 50 products\", function () {",
+                  "    pm.expect(jsonData.total).to.be.at.least(50);",
+                  "});",
+                  "",
+                  "pm.test(\"Total pages is correct\", function () {",
+                  "    pm.expect(jsonData.last_page).to.eql(",
+                  "        Math.ceil(jsonData.total / jsonData.per_page)",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.practicesoftwaretesting.com/products?page=2",
+              "protocol": "https",
+              "host": [
+                "api",
+                "practicesoftwaretesting",
+                "com"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestYard API",
+      "item": [
+        {
+          "name": "TY-01 - Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-01 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-01 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-01 - API health is OK\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.status).to.eql(\"ok\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "\t{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-02 - Get Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"TY-02 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-02 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-02 - Users list is an array\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-02 - Total users is 12\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(jsonData.total).to.be.at.least(12);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-02 - Users have required fields\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    response.data.forEach(user => {",
+                  "        pm.expect(user).to.have.property(\"id\");",
+                  "        pm.expect(user).to.have.property(\"name\");",
+                  "        pm.expect(user).to.have.property(\"email\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "\t{{sandbox_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-03 - Get User by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-03 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-03 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-03 - User ID is 1\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-03 - User name is Asha Verma\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.name).to.eql(\"Asha Verma\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-03 - User has required fields\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.data).to.have.property(\"id\");",
+                  "    pm.expect(response.data).to.have.property(\"name\");",
+                  "    pm.expect(response.data).to.have.property(\"email\");",
+                  "    pm.expect(response.data).to.have.property(\"job\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/users/1?X-Sandbox={{sandbox_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "X-Sandbox",
+                  "value": "{{sandbox_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-04 - Get Users with Pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"TY-04 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-04 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-04 - Current page is 2\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.page).to.eql(2);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-04 - Page contains 5 users\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data).to.have.lengthOf(5);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-04 - First user on page 2 is Ken Adeyemi\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data[0].name).to.eql(\"Ken Adeyemi\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-04 - Pagination has 3 total pages\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(jsonData.total_pages).to.eql(",
+                  "    Math.ceil(jsonData.total / jsonData.per_page)",
+                  ");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users?page=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-05 - Get Users with Limit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"TY-05 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-05 - Response is successful\", function () {",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-05 - Per page limit is 3\", function () {",
+                  "    pm.expect(jsonData.per_page).to.eql(3);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-05 - Response contains exactly 3 users\", function () {",
+                  "    pm.expect(jsonData.data).to.have.lengthOf(3);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-05 - Total pages is correct\", function () {",
+                  "    pm.expect(jsonData.total_pages).to.eql(",
+                  "        Math.ceil(jsonData.total / jsonData.per_page)",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"TY-05 - First user ID is 1\", function () {",
+                  "    pm.expect(jsonData.data[0].id).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users?per_page=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-06 - Get User Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-06 - Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-06 - Response indicates failure\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(false);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-06 - Error message is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"User not found\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-06 - Response does not contain user data\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response).to.not.have.property(\"data\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-07 - Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"TY-07 - Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-07 - Response is successful\", function () {",
+                  "    pm.expect(jsonData.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-07 - User was created\", function () {",
+                  "    pm.expect(jsonData.message).to.eql(\"User created\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-07 - Created user has correct name\", function () {",
+                  "    pm.expect(jsonData.data.name).to.eql(\"Joselin QA\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-07 - Created user has correct email\", function () {",
+                  "    pm.expect(jsonData.data.email).to.eql(\"joselin.qa@example.test\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-07 - API generated a user ID\", function () {",
+                  "    pm.expect(jsonData.data.id).to.be.a(\"number\");",
+                  "    pm.expect(jsonData.data.id).to.be.greaterThan(0);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"created_user_id\", String(jsonData.data.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Joselin QA\",\r\n    \"job\": \"QA Automation Engineer\",\r\n    \"email\": \"joselin.qa@example.test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-08 - Update User (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-08 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-08 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-08 - User was replaced\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"User replaced\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-08 - User name was updated\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.name).to.eql(\"Asha Verma Updated\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-08 - User job was updated\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.job).to.eql(\"Senior QA Engineer\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-08 - User email was updated\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.email).to.eql(\"asha.updated@example.test\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-08 - Updated timestamp exists\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.updatedAt).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Asha Verma Updated\",\r\n    \"job\": \"Senior QA Engineer\",\r\n    \"email\": \"asha.updated@example.test\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-09 – Update User (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-09 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-09 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-09 - User was updated\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"User updated\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-09 - Job was updated\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.job).to.eql(\"QA Automation Lead\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-09 - User name remains unchanged\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.name).to.eql(\"Asha Verma Updated\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-09 - User email remains unchanged\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.email).to.eql(\"asha.updated@example.test\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-09 - User ID remains unchanged\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.id).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"job\": \"QA Automation Lead\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-10 – Delete User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-10 - Status code is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-10 - Response body is empty\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-10 - Response time is below 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "console.log(\"Collection:\", pm.collectionVariables.get(\"created_user_id\"));",
+                  "console.log(\"Environment:\", pm.environment.get(\"created_user_id\"));",
+                  "console.log(\"Global:\", pm.globals.get(\"created_user_id\"));",
+                  "console.log(\"Resolved:\", pm.variables.get(\"created_user_id\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/{{created_user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{created_user_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-11 - Get API Headers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-11 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-11 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-11 - Response message is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"Request headers\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-11 - Headers object exists\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.headers).to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-11 - Sandbox header is present\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.headers).to.have.property(\"x-sandbox\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-11 - Sandbox header matches environment\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.headers[\"x-sandbox\"]).to.eql(",
+                  "        pm.environment.get(\"sandbox_id\")",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/headers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "headers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-12 - Get API IP Address",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-12 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-12 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-12 - Response message is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"Your IP\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-12 - IP address exists\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.ip).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"TY-12 - IP address has valid format\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.ip).to.match(",
+                  "        /^(?:\\d{1,3}\\.){3}\\d{1,3}$/",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ip",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ip"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-13 - Get API Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-13 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-13 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-13 - Response status is 200\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.status).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-13 - Response message is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"Status 200\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/status/200",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "status",
+                "200"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-14 – API Echo POST",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-14 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-14 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-14 - Request method is POST\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.method).to.eql(\"POST\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-14 - Name is correctly echoed\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.body.name).to.eql(\"Joselin\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-14 - Project is correctly echoed\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.body.project).to.eql(\"QA Automation\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-14 - Tool is correctly echoed\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.body.tool).to.eql(\"Postman\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Joselin\",\r\n    \"project\": \"QA Automation\",\r\n    \"tool\": \"Postman\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/echo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "echo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TY-15 - API Echo GET",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TY-15 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-15 - Response is successful\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"TY-15 - Request method is GET\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.method).to.eql(\"GET\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-15 - Name query parameter is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.query.name).to.eql(\"Joselin\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-15 - Project query parameter is correct\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.query.project).to.eql(\"QA-Automation\");",
+                  "});",
+                  "",
+                  "pm.test(\"TY-15 - Request body is null\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.body).to.eql(null);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Sandbox",
+                "value": "{{sandbox_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/echo?name=Joselin&project=QA-Automation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "echo"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Joselin"
+                },
+                {
+                  "key": "project",
+                  "value": "QA-Automation"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "created_user_id",
+      "value": ""
+    }
+  ]
+}

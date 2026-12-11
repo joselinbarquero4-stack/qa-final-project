@@ -1,0 +1,18 @@
+{
+  "id": "qa-final-environment",
+  "name": "QA Testing Environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://testyard.onrender.com",
+      "enabled": true
+    },
+    {
+      "key": "sandbox_id",
+      "value": "u68yly78i",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_using": "Postman"
+}
