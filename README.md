@@ -2,9 +2,11 @@
 
 ## 1. Descripción del proyecto
 
-Este proyecto consiste en el desarrollo de un framework de automatización de pruebas para dos aplicaciones web: TestYard y Practice Software Testing - Toolshop.
+Este proyecto forma parte de mi formación en QA Automation. El objetivo fue poner en práctica los conocimientos adquiridos durante el curso mediante la creación de pruebas automatizadas para dos aplicaciones: TestYard y Practice Software Testing (Toolshop).
 
-Se implementaron pruebas automatizadas de API y de interfaz de usuario (UI), utilizando Postman, Newman y Playwright. También se configuró un pipeline de Integración Continua (CI) mediante GitHub Actions.
+Durante el desarrollo trabajé con pruebas de API y pruebas de interfaz de usuario (UI), utilizando herramientas como Postman, Newman y Playwright.
+
+También trabajé en la organización de los casos de prueba, la documentación del proyecto y la ejecución de pruebas automatizadas para identificar posibles errores y verificar el funcionamiento de las aplicaciones.
 
 ## 2. Objetivos
 
